@@ -580,8 +580,9 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
 
 `demo` 的外壳（导航、语言、主题、页面骨架）全部来自 `ktjs-demo-kit`，本仓库只留内容：`Main.kt` 里
 `DemoLayout.NAME`（读一次标签名就注册并升级 `index.html` 里那个元素）+ `DemoMenu`，每个页面一个 `DemoPage` 子类（`page/overview`、`page/modeler`），
-文案走 `SiteTexts` / `Translations`。`demo/build.gradle.kts` 里的 `ktjs-demo-kit` 依赖与 Lumo 拷贝由
-仓库脚手架的接线步骤加好，`gradle/libs.versions.toml` 的 `ktjs-demo-kit` 随工作树写 `-SNAPSHOT`。
+文案走 `SiteTexts` / `Translations`。`demo/build.gradle.kts` 里的 `ktjs-demo-kit` 依赖与 Lumo 的两份
+样式表（`copyLumoStyles` 从 demo 自己 workspace 包的 `node_modules` 取，只过滤出 `lumo.css` /
+`utility.css`）由仓库脚手架的接线步骤加好，`gradle/libs.versions.toml` 的 `ktjs-demo-kit` 随工作树写 `-SNAPSHOT`。
 
 bpmn-js 有三处与这个外壳的交互必须注意，三者都**不报错、只表现为难看**：
 
