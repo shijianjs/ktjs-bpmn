@@ -587,9 +587,9 @@ bpmn-js 有三处与这个外壳的交互必须注意，三者都**不报错、�
 
 1. **样式表要重挂进 shadow 树**：`index.html` 里那三份 `<link>`（`assets/diagram-js.css`、
    `assets/bpmn-js.css`、`assets/bpmn-font/css/bpmn.css`）只作用于 document，而画布在页面的 shadow root
-   里。改成 `page.addLinkedSheet("assets/diagram-js.css")` 等三行（内部读链接表的 `cssRules` 填进
-   `CSSStyleSheet` 再 `addSheet`）；`bpmn-font` 里的字体 `url()` 靠 `addLinkedSheet` 的
-   `absolutizeUrls` 重指回原 sheet，否则调色板图标全是方块。
+   里。改成 `page.addLinkedSheet("assets/diagram-js.css")` 等三行（内部按 href 找到那张表、把它的绝对
+   URL 再 `<link>` 进本页 shadow 树）；`bpmn-font` 里的字体 `url()` 由浏览器按 link 的 URL 解析，不用
+   重写，否则调色板图标全是方块。
 2. **画布宿主必须给确定高度**（`height = 460.px`，不能只写 `minHeight`）：diagram-js 的 `createContainer`
    给 `.djs-container` 内联 `height: 100%`，百分比要对着高度确定的宿主才解析得出值；宿主高度是
    `auto` 时 SVG 退回默认 150px，图元被竖向压扁（110×80 的任务框渲成 110×30），控制台一声不响。
