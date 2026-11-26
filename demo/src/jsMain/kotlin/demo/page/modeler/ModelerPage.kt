@@ -10,7 +10,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
@@ -85,12 +85,12 @@ internal class ModelerPage : DemoPage() {
         section.body.append(
             Grid.NAME { show(150); add(*buttons.toTypedArray()) },
             status,
-            exampleBox(null, canvas),
+            ExampleBox.NAME { add(canvas) },
         )
 
         val output = SectionBlock.NAME { show() }
         texts.bind(output.heading, { it.xmlHeading })
-        output.body.append(exampleBox(null, xml))
+        output.body.append(ExampleBox.NAME { add(xml) })
 
         body.append(section.root, output.root)
         xml.textContent = current.emptyXml
