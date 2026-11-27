@@ -1,20 +1,18 @@
 package demo.page.modeler
 
-import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.bpmn.bpmnModeler
 import io.github.shijianjs.ktjs.bpmn.core.BpmnContainer
 import io.github.shijianjs.ktjs.bpmn.core.baseViewerOptions
 import io.github.shijianjs.ktjs.bpmn.core.saveXMLOptions
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import kotlin.js.JsAny
@@ -42,11 +40,7 @@ internal typealias Modeler = io.github.shijianjs.ktjs.bpmn.BpmnModeler
  */
 internal class ModelerPage : DemoPage() {
 
-    private val texts = Binder(modelerTexts)
-
     /** The strings the readouts and the sample diagram use; kept in step with the switch. */
-    private var current: ModelerTexts = modelerEnglish
-
     private var modeler: Modeler? = null
 
     private val canvas: HTMLElement = HtmlTagName.div {
@@ -80,8 +74,8 @@ internal class ModelerPage : DemoPage() {
         addLinkedSheet("assets/bpmn-font/css/bpmn.css")
 
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.canvasHeading })
-        texts.bind(section.hint, { it.hint })
+        modelerTexts.bind(section.heading) { textContent = it.canvasHeading }
+        modelerTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(
             Grid.NAME { show(150); add(*buttons.toTypedArray()) },
             status,
@@ -89,11 +83,11 @@ internal class ModelerPage : DemoPage() {
         )
 
         val output = SectionBlock.NAME { show() }
-        texts.bind(output.heading, { it.xmlHeading })
+        modelerTexts.bind(output.heading) { textContent = it.xmlHeading }
         output.body.append(ExampleBox.NAME { add(xml) })
 
         body.append(section.root, output.root)
-        xml.textContent = current.emptyXml
+        xml.textContent = modelerTexts.current.emptyXml
 
         buttons.forEachIndexed { index, button ->
             val action = ACTIONS[index]
@@ -104,6 +98,16 @@ internal class ModelerPage : DemoPage() {
         }
 
         createOnceMounted()
+        modelerTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            buttons.forEachIndexed { index, button ->
+                button.textContent = copy.labels.getOrElse(index) { "" }
+            }
+            xml.textContent = copy.emptyXml
+            modeler?.let { refresh(it) }
+        }
     }
 
     /**
@@ -123,7 +127,7 @@ internal class ModelerPage : DemoPage() {
         }
         val created = bpmnModeler(baseViewerOptions { container = BpmnContainer(canvas) })
         modeler = created
-        created.importXML(sampleDiagram(current)).then<Unit> {
+        created.importXML(sampleDiagram(modelerTexts.current)).then<Unit> {
             refresh(created)
             Unit
         }
@@ -133,14 +137,14 @@ internal class ModelerPage : DemoPage() {
     fun refresh(modeler: Modeler) {
         val registry = modeler.get("elementRegistry")
         val count = if (registry == null) 0.0 else elementCount(registry)
-        status.textContent = "${current.statusPrefix}: ${count.toInt()}"
+        status.textContent = "${modelerTexts.current.statusPrefix}: ${count.toInt()}"
         status.setAttribute("data-elements", "${count.toInt()}")
     }
 
     /** Replaces the diagram with an empty one. */
     fun createDiagram(modeler: Modeler) {
         modeler.createDiagram().then<Unit> {
-            xml.textContent = current.emptyXml
+            xml.textContent = modelerTexts.current.emptyXml
             refresh(modeler)
             Unit
         }
@@ -149,25 +153,14 @@ internal class ModelerPage : DemoPage() {
     /** Writes the whole document into the XML panel. */
     fun exportXml(modeler: Modeler) {
         modeler.saveXML(saveXMLOptions { format = true }).then<Unit> { saved ->
-            xml.textContent = saved.xml ?: current.emptyXml
+            xml.textContent = saved.xml ?: modelerTexts.current.emptyXml
             Unit
         }
     }
 
-    override fun applyTranslation(lang: Lang) {
-        current = modelerTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        buttons.forEachIndexed { index, button ->
-            button.textContent = current.labels.getOrElse(index) { "" }
-        }
-        xml.textContent = current.emptyXml
-        modeler?.let { refresh(it) }
-    }
-
     companion object : ModelerPageDefaultReference() {
         private val modelerEnglish: ModelerTexts = ModelerTexts(
+            i18nLang = Langs.EN,
             title = "Modeler",
             summary = "The real bpmn-js modeler: drag elements from the palette on the left, edit them with " +
                 "the context pad, then export the document as XML.",
@@ -181,6 +174,7 @@ internal class ModelerPage : DemoPage() {
             sampleTexts = listOf("Order received", "Check stock", "Ship order", "Done"),
         )
         private val modelerChinese: ModelerTexts = ModelerTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "建模器",
             summary = "真实 bpmn-js 建模器：从左侧调色板拖入元素、用上下文菜单编辑，最后把文档导出成 XML。",
             canvasHeading = "画布",
@@ -192,10 +186,7 @@ internal class ModelerPage : DemoPage() {
             labels = listOf("新建流程图", "导出 XML"),
             sampleTexts = listOf("收到订单", "检查库存", "发货", "完成"),
         )
-        private val modelerTexts: Translations<ModelerTexts> = texts(
-            Langs.EN to modelerEnglish,
-            Langs.ZH_HANS to modelerChinese,
-        )
+        private val modelerTexts: Translations<ModelerTexts> = Translations(modelerEnglish, modelerChinese)
         private val ACTIONS: List<Action> = listOf(
             Action("new") { page, modeler -> page.createDiagram(modeler) },
             Action("export") { page, modeler -> page.exportXml(modeler) },
