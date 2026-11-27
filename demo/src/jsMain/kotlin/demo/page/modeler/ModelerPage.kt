@@ -44,16 +44,16 @@ internal class ModelerPage : DemoPage() {
     private var modeler: Modeler? = null
 
     private val canvas: HTMLElement = HtmlTagName.div {
-        setAttribute("data-canvas", "")
+        dataset["canvas"] = ""
         inlineStyle.apply {
             height = 460.px
         }
     }
 
-    private val status: HTMLElement = HtmlTagName.p { setAttribute("data-status", "") }
+    private val status: HTMLElement = HtmlTagName.p { dataset["status"] = "" }
 
     private val xml: HTMLElement = HtmlTagName.pre {
-        setAttribute("data-xml", "")
+        dataset["xml"] = ""
         inlineStyle.apply {
             margin = Margin(0.px, 0.px)
             fontFamily = FontFamily.monospace
@@ -65,7 +65,7 @@ internal class ModelerPage : DemoPage() {
     }
 
     private val buttons: List<ButtonElement> = ACTIONS.map { action ->
-        VaadinTagName.button { setAttribute("data-action", action.id) }
+        VaadinTagName.button { dataset["action"] = action.id }
     }
 
     init {
@@ -138,7 +138,7 @@ internal class ModelerPage : DemoPage() {
         val registry = modeler.get("elementRegistry")
         val count = if (registry == null) 0.0 else elementCount(registry)
         status.textContent = "${modelerTexts.current.statusPrefix}: ${count.toInt()}"
-        status.setAttribute("data-elements", "${count.toInt()}")
+        status.dataset["elements"] = "${count.toInt()}"
     }
 
     /** Replaces the diagram with an empty one. */
