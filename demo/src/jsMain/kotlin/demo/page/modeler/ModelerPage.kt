@@ -8,6 +8,9 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataActionAttr
+import io.github.shijianjs.ktjs.demo.marker.dataCanvasAttr
+import io.github.shijianjs.ktjs.demo.marker.dataStatusAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
@@ -26,6 +29,8 @@ import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import demo.dataElementsAttr
+import demo.dataXmlAttr
 
 internal typealias Modeler = io.github.shijianjs.ktjs.bpmn.BpmnModeler
 
@@ -44,16 +49,16 @@ internal class ModelerPage : DemoPage() {
     private var modeler: Modeler? = null
 
     private val canvas: HTMLElement = HtmlTagName.div {
-        dataset["canvas"] = ""
+        dataCanvasAttr.value = true
         inlineStyle.apply {
             height = 460.px
         }
     }
 
-    private val status: HTMLElement = HtmlTagName.p { dataset["status"] = "" }
+    private val status: HTMLElement = HtmlTagName.p { dataStatusAttr.value = true }
 
     private val xml: HTMLElement = HtmlTagName.pre {
-        dataset["xml"] = ""
+        dataXmlAttr.value = true
         inlineStyle.apply {
             margin = Margin(0.px, 0.px)
             fontFamily = FontFamily.monospace
@@ -65,7 +70,7 @@ internal class ModelerPage : DemoPage() {
     }
 
     private val buttons: List<ButtonElement> = ACTIONS.map { action ->
-        VaadinTagName.button { dataset["action"] = action.id }
+        VaadinTagName.button { dataActionAttr.value = action.id }
     }
 
     init {
@@ -138,7 +143,7 @@ internal class ModelerPage : DemoPage() {
         val registry = modeler.get("elementRegistry")
         val count = if (registry == null) 0.0 else elementCount(registry)
         status.textContent = "${modelerTexts.current.statusPrefix}: ${count.toInt()}"
-        status.dataset["elements"] = "${count.toInt()}"
+        status.dataElementsAttr.value = count.toInt()
     }
 
     /** Replaces the diagram with an empty one. */
