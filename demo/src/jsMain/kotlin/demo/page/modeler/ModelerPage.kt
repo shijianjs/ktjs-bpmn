@@ -13,8 +13,8 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import kotlin.js.JsAny
 import web.animations.requestAnimationFrame
 import web.cssom.FontFamily
@@ -65,7 +65,7 @@ internal class ModelerPage : DemoPage() {
     }
 
     private val buttons: List<ButtonElement> = ACTIONS.map { action ->
-        createButton { setAttribute("data-action", action.id) }
+        VaadinTagName.button { setAttribute("data-action", action.id) }
     }
 
     init {
