@@ -7,26 +7,44 @@ import io.github.shijianjs.ktjs.demo.nav.Entry
 import io.github.shijianjs.ktjs.demo.nav.Group
 import io.github.shijianjs.ktjs.dom.element.invoke
 
-/** The bpmn-js version this demo is built against; the navbar shows it under the site name. */
-const val SITE_VERSION: String = "18.31.1"
+object SiteMenu {
 
-/** The documentation site. */
-const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-bpmn/"
+    /** The bpmn-js version this demo is built against; the navbar shows it under the site name. */
+    const val VERSION: String = "18.31.1"
 
-/** Dokka reference assembled by `pagesSite` next to the demo. */
-const val API_URL: String = "https://shijianjs.github.io/ktjs-bpmn/api/"
+    /** The documentation site. */
+    const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-bpmn/"
 
-/** Source repository, linked from the navbar's link menu. */
-const val SOURCE_URL: String = "https://github.com/shijianjs/ktjs-bpmn"
+    /** Dokka reference assembled by `pagesSite` next to the demo. */
+    const val API_URL: String = "https://shijianjs.github.io/ktjs-bpmn/api/"
 
-internal val START: Group = Group("start", "lucide:sparkles")
+    /** Source repository, linked from the navbar's link menu. */
+    const val SOURCE_URL: String = "https://github.com/shijianjs/ktjs-bpmn"
 
-internal val EXAMPLES: Group = Group("examples", "lucide:play")
+    /** Group ids; `SiteTexts.groupTitles` is keyed by these. */
+    object Groups {
+        const val EXAMPLES: String = "examples"
+        const val START: String = "start"
+    }
 
-/** The site: one entry per page. */
-fun siteMenu(): DemoMenu = DemoMenu(
-    listOf(
-        Entry("overview", START, "lucide:sparkles") { OverviewPage.NAME() },
-        Entry("modeler", EXAMPLES, "lucide:workflow") { ModelerPage.NAME() },
-    ),
-)
+    /** Page ids; the router keys pages by them, `SiteTexts.pageTitles` is keyed by these. */
+    object Pages {
+        const val MODELER: String = "modeler"
+        const val OVERVIEW: String = "overview"
+    }
+
+    private val start: Group = Group(Groups.START, "lucide:sparkles")
+
+    private val examples: Group = Group(Groups.EXAMPLES, "lucide:play")
+
+    /**
+     * The site: one entry per page. Adding a page means one entry here and its titles in
+     * [SiteTexts]; the sidebar, the breadcrumb and the router all derive from this list.
+     */
+    val menu: DemoMenu = DemoMenu(
+        listOf(
+            Entry(Pages.OVERVIEW, start, "lucide:sparkles") { OverviewPage.NAME() },
+            Entry(Pages.MODELER, examples, "lucide:workflow") { ModelerPage.NAME() },
+        ),
+    )
+}
