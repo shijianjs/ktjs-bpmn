@@ -23,7 +23,7 @@ kotlin {
 }
 ```
 
-要求 Kotlin 2.4.21 或更新版本；wrapper 输出 ESM，`es2015` 目标起可用。
+要求 Kotlin 2.5.0 或更新版本；wrapper 输出 ESM，`es2020` 目标。
 
 ## 注册插件
 

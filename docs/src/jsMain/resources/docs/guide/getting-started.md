@@ -24,7 +24,7 @@ kotlin {
 }
 ```
 
-Kotlin 2.4.21 or newer; the module emits ESM and targets `es2015` or later.
+Kotlin 2.5.0 or newer; the module emits ESM and targets `es2020`.
 
 ## Register the plugins
 
