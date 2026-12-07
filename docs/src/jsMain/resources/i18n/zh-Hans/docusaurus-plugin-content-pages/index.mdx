@@ -4,13 +4,14 @@ description: bpmn-js 的 Kotlin/JS 绑定 —— BPMN 2.0 查看器与建模器
 hide_table_of_contents: true
 ---
 
-import logo from '@site/static/img/ktjs-bpmn-logo.png';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 {/* `<ktjs-…>` 这些元素来自 ktjs-docusaurus kit：Gradle 插件把 kit 的 bundle 发布到
     `static/ktjs-client/`，`ClientModule.kt` 在页面 hydrate 后加载它。`href` 保持相对写法，
-    这样同一页面在两个语言前缀下都能用；`logo` 用 import 是为了 URL 带上部署时的 `baseUrl`。 */}
+    这样同一页面在两个语言前缀下都能用；`logo` 用 `useBaseUrl` 拼是为了 URL 带上部署时的 `baseUrl`
+    （这个 SVG 不能 import：本站启用了 SVGR，拿到的是 React 组件）。 */}
 
-<ktjs-hero logo-src={logo} title="ktjs-bpmn" tagline="bpmn-js 的 Kotlin/JS 绑定 —— BPMN 2.0 查看器与建模器">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-bpmn-logo.svg')} title="ktjs-bpmn" tagline="bpmn-js 的 Kotlin/JS 绑定 —— BPMN 2.0 查看器与建模器">
 
 <ktjs-action kind="primary" href="intro">开始阅读</ktjs-action>
 
