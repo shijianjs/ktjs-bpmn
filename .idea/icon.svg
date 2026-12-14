@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg28" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-bpmn logo">
-  <title>ktjs-bpmn logo</title>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   id="svg28"
+   sodipodi:docname="ktjs-bpmn-logo.png_00001_-20261209-145524.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview28"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.7890625"
+     inkscape:cx="511.36634"
+     inkscape:cy="512"
+     inkscape:window-width="1920"
+     inkscape:window-height="1010"
+     inkscape:window-x="1913"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg28" />
   <defs
      id="defs10">
     <linearGradient
@@ -109,7 +139,8 @@
     <path
        fill="#e9e9f5"
        d="m 422,337 h 445 c 36,0 63,27 63,63 v 221 c 0,40 -28,68 -65,68 H 423 c -38,0 -65,-28 -65,-67 V 400 c 0,-36 26,-63 64,-63 z"
-       id="path14" />
+       id="path14"
+       sodipodi:nodetypes="sssssssss" />
   </g>
   <g
      id="diagram-connectors"
