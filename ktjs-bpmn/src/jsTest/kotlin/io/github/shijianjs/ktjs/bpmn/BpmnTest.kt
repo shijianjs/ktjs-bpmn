@@ -12,6 +12,7 @@ import kotlin.js.unsafeCast
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import web.cssom.px
 import web.dom.document
 import web.html.HTMLElement
 import web.html.HtmlTagName
@@ -55,8 +56,8 @@ class BpmnTest {
     private fun host(tag: String): HTMLElement {
         val element = document.createElement(HtmlTagName.div).unsafeCast<HTMLElement>()
         element.setAttribute("data-role", tag)
-        element.style.width = "600px"
-        element.style.height = "400px"
+        element.style.width = 600.px
+        element.style.height = 400.px
         document.body?.appendChild(element)
         return element
     }
