@@ -24,7 +24,10 @@ import web.cssom.FontFamily
 import web.cssom.Margin
 import web.cssom.Overflow
 import web.cssom.WhiteSpace
+import web.cssom.monospace
+import web.cssom.preWrap
 import web.cssom.px
+import web.cssom.scroll
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
