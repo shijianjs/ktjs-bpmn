@@ -131,5 +131,5 @@ bpmn-js needs a DOM, a size and a real renderer, so `jsTest` runs in Chromium th
 ## 15. Localised documentation lives directly under `current/`
 
 Docusaurus resolves a translated doc by doc id, so
-`i18n/zh-Hans/docusaurus-plugin-content-docs/current/guide/api-overview.md` is the only correct
-location for `guide/api-overview`; an extra `docs/` segment silently falls back to English.
+`i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/api-overview.md` is the only correct
+location for `user-guide/api-overview`; an extra `docs/` segment silently falls back to English.
