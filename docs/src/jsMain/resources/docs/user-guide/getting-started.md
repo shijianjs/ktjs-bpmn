@@ -71,11 +71,3 @@ fun mount(host: web.html.HTMLElement, xml: String) {
 
 The page needs the library's stylesheets, or the diagram renders unstyled and the palette has no icons.
 
-## Build and test
-
-```bash
-./gradlew build                     # compile, Detekt, browser tests
-./gradlew :ktjs-bpmn:jsBrowserTest     # only the wrapper's browser tests
-./gradlew :docs:docusaurusStart     # documentation dev server
-./gradlew pagesSite                 # docs at /, demo at /demo/, Dokka at /api/
-```

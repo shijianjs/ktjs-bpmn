@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 title: 简介
 ---
@@ -32,10 +33,10 @@ flowchart TB
 
 ## 许可证
 
-wrapper 自身是 MIT。上游 `bpmn-js` 同样是 MIT，详见[许可证说明](guide/license.md)。
+wrapper 自身是 MIT。上游 `bpmn-js` 同样是 MIT，详见[许可证说明](license.md)。
 
 ## 接下来
 
-- [快速开始](guide/getting-started.md) — 加依赖、写第一个调用、跑构建。
-- [API 概览](guide/api-overview.md) — 包结构、类型映射约定、常用写法。
-- [演示页](guide/demo.md) — 浏览器里直接看效果。
+- [快速开始](getting-started.md) — 加依赖、写第一个调用、跑构建。
+- [API 概览](api-overview.md) — 包结构、类型映射约定、常用写法。
+- [演示页](demo.md) — 浏览器里直接看效果。

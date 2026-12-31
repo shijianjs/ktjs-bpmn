@@ -70,11 +70,3 @@ fun mount(host: web.html.HTMLElement, xml: String) {
 
 页面必须加载库自带的样式，否则图形没有样式、调色板也没有图标。
 
-## 构建与测试
-
-```bash
-./gradlew build                     # 编译、Detekt、浏览器测试
-./gradlew :ktjs-bpmn:jsBrowserTest     # 只跑 wrapper 的浏览器测试
-./gradlew :docs:docusaurusStart     # 文档开发服务器
-./gradlew pagesSite                 # 文档在 /，演示在 /demo/，Dokka 在 /api/
-```

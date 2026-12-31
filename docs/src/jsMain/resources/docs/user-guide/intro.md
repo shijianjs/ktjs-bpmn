@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 title: Introduction
 ---
@@ -35,10 +36,10 @@ reach, the library draws and edits the process itself.
 ## License
 
 The wrapper itself is MIT. The upstream `bpmn-js` is MIT as well — see the
-[license notes](guide/license.md).
+[license notes](license.md).
 
 ## Where to go next
 
-- [Getting started](guide/getting-started.md) — add the dependency, make the first call, run the build.
-- [API overview](guide/api-overview.md) — package layout, type mapping conventions, common patterns.
-- [Demo](guide/demo.md) — see it running in the browser.
+- [Getting started](getting-started.md) — add the dependency, make the first call, run the build.
+- [API overview](api-overview.md) — package layout, type mapping conventions, common patterns.
+- [Demo](demo.md) — see it running in the browser.
