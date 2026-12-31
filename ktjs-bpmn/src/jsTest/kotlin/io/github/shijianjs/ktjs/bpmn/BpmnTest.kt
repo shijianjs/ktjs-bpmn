@@ -202,6 +202,23 @@ class BpmnTest {
 
 
     @Test
+    fun importDefinitionsRendersParsedDefinitions(): Promise<Unit> {
+        val viewer = viewerOn("definitions")
+
+        return viewer.importXML(diagram).then<Unit> {
+            val definitions = viewer.getDefinitions()
+            viewer.importDefinitions(definitions).then<Unit> { result ->
+                assertEquals(0, result.warnings.size, "re-importing the parsed definitions is clean")
+                assertTrue(viewer.get("canvas") != null, "the doc has a canvas service")
+                assertTrue(viewer.get("elementRegistry") != null, "the re-imported document has elements")
+
+                viewer.destroy()
+                Unit
+            }
+        }
+    }
+
+    @Test
     fun aGuardedListenerKeepsTheDefaultAction(): Promise<Unit> {
         val viewer = viewerOn("guarded")
         var calls = 0

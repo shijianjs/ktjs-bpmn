@@ -15,10 +15,10 @@ kotlin {
     }
     sourceSets {
         jsMain.dependencies {
-            implementation("io.github.shijianjs:ktjs-bpmn:18.31.0-kt.1")
+            implementation("io.github.shijianjs:ktjs-bpmn:18.33.1-kt.1")
             // The public API exposes `kotlin-browser`'s `web.*` types, so a consumer must be able to
             // compile against them.
-            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
+            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.12.5")
         }
     }
 }

@@ -1,6 +1,6 @@
 # Technical decisions
 
-Decisions taken while wrapping `bpmn-js` 18.31.0. Several are forced by how the library interacts
+Decisions taken while wrapping `bpmn-js` 18.33.1. Several are forced by how the library interacts
 with JavaScript; the listener one is a real bug the wrapper exists to prevent.
 
 ## 1. Entry points are sub-paths, and they must be fully specified

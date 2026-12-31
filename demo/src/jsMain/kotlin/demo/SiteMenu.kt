@@ -10,7 +10,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 object SiteMenu {
 
     /** The bpmn-js version this demo is built against; the navbar shows it under the site name. */
-    const val VERSION: String = "18.31.1"
+    const val VERSION: String = "18.33.1"
 
     /** The documentation site. */
     const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-bpmn/"

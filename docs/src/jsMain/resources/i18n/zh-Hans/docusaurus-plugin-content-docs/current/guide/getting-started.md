@@ -15,9 +15,9 @@ kotlin {
     }
     sourceSets {
         jsMain.dependencies {
-            implementation("io.github.shijianjs:ktjs-bpmn:18.31.0-kt.1")
+            implementation("io.github.shijianjs:ktjs-bpmn:18.33.1-kt.1")
             // `kotlin-browser` 的 `web.*` 类型出现在公开 API 里，所以消费方要能编译到它们。
-            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
+            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.12.5")
         }
     }
 }

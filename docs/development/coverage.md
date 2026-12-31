@@ -2,9 +2,9 @@
 
 ## 来源与范围
 
-- 来源：`bpmn-js` 18.31.0（npm 发布包，含生成的 `lib/**/*.d.ts`）
+- 来源：`bpmn-js` 18.33.1（npm 发布包，含生成的 `lib/**/*.d.ts`）
 - 源码克隆：`S:\workspace\github\bpmn-io\bpmn-js`（同版本）
-- 核对日期：2026-11-16
+- 核对日期：2026-12-31
 - 范围：`bpmn-js` 的三个官方入口（`lib/Viewer`、`lib/NavigatedViewer`、`lib/Modeler`）、它们
   共享的 `lib/BaseViewer` 与 `lib/BaseModeler` 表面、`lib/util/ModelUtil`，以及入口文件导出的
   选项与结果类型。

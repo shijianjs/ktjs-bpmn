@@ -1,6 +1,6 @@
 # ktjs-bpmn (module)
 
-Kotlin/JS wrapper for [`bpmn-js`](https://www.npmjs.com/package/bpmn-js) 18.31.0 — the BPMN 2.0
+Kotlin/JS wrapper for [`bpmn-js`](https://www.npmjs.com/package/bpmn-js) 18.33.1 — the BPMN 2.0
 viewer and modeler.
 
 One npm package, one Gradle module, one Kotlin package (`io.github.shijianjs.ktjs.bpmn`) with a
@@ -10,7 +10,7 @@ One npm package, one Gradle module, one Kotlin package (`io.github.shijianjs.ktj
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-bpmn:18.31.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-bpmn:18.33.1-kt.1")
 }
 ```
 

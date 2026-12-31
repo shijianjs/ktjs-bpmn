@@ -5,7 +5,7 @@ title: 简介
 
 # 简介
 
-`ktjs-bpmn` 是 [bpmn-js](https://github.com/bpmn-io/bpmn-js) 生态里 `bpmn-js` 18.31.0 的 Kotlin/JS wrapper：上游
+`ktjs-bpmn` 是 [bpmn-js](https://github.com/bpmn-io/bpmn-js) 生态里 `bpmn-js` 18.33.1 的 Kotlin/JS wrapper：上游
 `.d.ts` 里的每个类型和成员都落成可被编译器检查的 `external` 声明，不靠 `dynamic` 兜底。
 
 封装覆盖 `bpmn-js` 18 的三个官方入口：`Viewer`、`NavigatedViewer`、`Modeler`，它们共享的 `BaseViewer` 表面（`importXML` / `importDefinitions` / `open`、`saveXML`、`saveSVG`、`attachTo`、`detach`、`getDefinitions`、`getModules`、`get` 服务访问器、`clear`、`destroy`、事件订阅）、`Modeler.createDiagram`、查看器选项（`width`、`height`、`position`、`container`、`moddleExtensions`、`additionalModules`）、promise 的结果类型、生命周期事件名，以及 `bpmn-js/lib/util/ModelUtil` 的四个模型助手（`is`、`isAny`、`getBusinessObject`、`getDi`）。
@@ -14,7 +14,7 @@ title: 简介
 
 | 模块 | Gradle 坐标 | 上游 |
 | --- | --- | --- |
-| `ktjs-bpmn` | `io.github.shijianjs:ktjs-bpmn` | `bpmn-js` 18.31.0 |
+| `ktjs-bpmn` | `io.github.shijianjs:ktjs-bpmn` | `bpmn-js` 18.33.1 |
 
 一个 npm 包、一个 Gradle 模块、一个 Kotlin 包（`io.github.shijianjs.ktjs.bpmn`），选项、结果类型与模型助手放在 `core` 子包。
 ```mermaid
@@ -32,8 +32,7 @@ flowchart TB
 
 ## 许可证
 
-wrapper 自身是 MIT。上游 `bpmn-js` 的许可证与 wrapper 不同，商用前请读
-[许可证说明](guide/license.md)。
+wrapper 自身是 MIT。上游 `bpmn-js` 同样是 MIT，详见[许可证说明](guide/license.md)。
 
 ## 接下来
 

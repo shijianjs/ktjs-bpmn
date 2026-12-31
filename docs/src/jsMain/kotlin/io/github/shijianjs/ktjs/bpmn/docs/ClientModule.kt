@@ -47,4 +47,6 @@ private val loadBrowserBundle: (String) -> Unit = js(
 fun onRouteDidUpdate(siteBaseUrl: String) {
     if (!isBrowser) return
     loadBrowserBundle(siteBaseUrl + "ktjs-client/index.mjs")
+    tocToggle.install()
+    tocToggle.refresh()
 }

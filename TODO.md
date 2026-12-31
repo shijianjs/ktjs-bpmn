@@ -2,7 +2,7 @@
 
 ## ktjs-bpmn 上游 API 对齐
 
-把上游 `bpmn-js` 18.31.0-kt.1 的类型声明逐个落成 Kotlin/JS 声明，并让 demo、文档、
+把上游 `bpmn-js` 18.33.1-kt.1 的类型声明逐个落成 Kotlin/JS 声明，并让 demo、文档、
 测试与之一致。
 
 - 总计：26

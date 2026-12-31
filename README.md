@@ -6,7 +6,7 @@ Kotlin/JS bindings for bpmn-js — BPMN 2.0 viewer and modeler
 
 The wrapper covers `bpmn-js` 18: the three entry points (`Viewer`, `NavigatedViewer`, `Modeler`), the `BaseViewer` surface they share, `Modeler.createDiagram`, viewer options, the result types of the promises, typed lifecycle event names, and the four `ModelUtil` helpers. Kotlin listeners are wrapped so their `Unit` return cannot cancel a default action, and the element-or-selector arguments become opaque union types with factories.
 
-- Upstream package: [`bpmn-js`](https://github.com/bpmn-io/bpmn-js) 18.31.0
+- Upstream package: [`bpmn-js`](https://github.com/bpmn-io/bpmn-js) 18.33.1
 - Docs: https://shijianjs.github.io/ktjs-bpmn/
 - Demo: https://shijianjs.github.io/ktjs-bpmn/demo/
 - API: https://shijianjs.github.io/ktjs-bpmn/api/
@@ -15,7 +15,7 @@ The wrapper covers `bpmn-js` 18: the three entry points (`Viewer`, `NavigatedVie
 ## Usage
 
 ```kotlin
-implementation("io.github.shijianjs:ktjs-bpmn:18.31.0-kt.1")
+implementation("io.github.shijianjs:ktjs-bpmn:18.33.1-kt.1")
 ```
 
 ## Build

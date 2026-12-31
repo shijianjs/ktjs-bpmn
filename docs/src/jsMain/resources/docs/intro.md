@@ -5,7 +5,7 @@ title: Introduction
 
 # Introduction
 
-`ktjs-bpmn` is a Kotlin/JS wrapper for [`bpmn-js`](https://github.com/bpmn-io/bpmn-js) from [bpmn-js](https://github.com/bpmn-io/bpmn-js) 18.31.0: every type and member of
+`ktjs-bpmn` is a Kotlin/JS wrapper for [`bpmn-js`](https://github.com/bpmn-io/bpmn-js) from [bpmn-js](https://github.com/bpmn-io/bpmn-js) 18.33.1: every type and member of
 the upstream `.d.ts` files becomes an `external` declaration the compiler checks, with no
 `dynamic` fallback.
 
@@ -15,7 +15,7 @@ The wrapper covers the three documented entry points of `bpmn-js` 18: `Viewer`, 
 
 | Module | Gradle artifact | Upstream |
 | --- | --- | --- |
-| `ktjs-bpmn` | `io.github.shijianjs:ktjs-bpmn` | `bpmn-js` 18.31.0 |
+| `ktjs-bpmn` | `io.github.shijianjs:ktjs-bpmn` | `bpmn-js` 18.33.1 |
 
 One npm package, one Gradle module, one Kotlin package (`io.github.shijianjs.ktjs.bpmn`) with a `core` sub-package for the options, the result types and the model helpers.
 ```mermaid
@@ -34,8 +34,8 @@ reach, the library draws and edits the process itself.
 
 ## License
 
-The wrapper itself is MIT. The upstream `bpmn-js` license differs from it — read the
-[license notes](guide/license.md) before shipping it commercially.
+The wrapper itself is MIT. The upstream `bpmn-js` is MIT as well — see the
+[license notes](guide/license.md).
 
 ## Where to go next
 

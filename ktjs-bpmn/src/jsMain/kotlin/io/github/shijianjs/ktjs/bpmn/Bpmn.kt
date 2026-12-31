@@ -85,6 +85,14 @@ external open class BpmnBaseViewer {
     /** Renders already parsed definitions, the second half of an import. */
     fun importDefinitions(definitions: BpmnModdleElement): Promise<ImportXMLResult>
 
+    /** [importDefinitions], opening the given `bpmn:Definitions`' diagram instead of the first one. */
+    @JsName("importDefinitions")
+    fun importDefinitionsDiagram(definitions: BpmnModdleElement, diagram: BpmnModdleElement): Promise<ImportXMLResult>
+
+    /** [importDefinitions], opening the diagram with the given id. */
+    @JsName("importDefinitions")
+    fun importDefinitionsDiagramById(definitions: BpmnModdleElement, diagramId: String): Promise<ImportXMLResult>
+
     /** Opens another diagram of the currently imported document. */
     @JsName("open")
     fun openDiagram(diagram: BpmnModdleElement): Promise<ImportXMLResult>
